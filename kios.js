@@ -122,3 +122,64 @@ console.log("Items After Selling:", soldItems);
 console.log("Low Stock Items:", lowItems);
 
 console.log("Total Stock Value:", total);
+
+ // ========================================
+ // FUNCTION 5: restock(items, name, quantity)
+ // Increases the quantity of an existing item
+ // ========================================
+
+
+
+function restock(items, name, quantity) {
+
+  // Find the item we want to restock
+  const item = items.find(item => item.name === name);
+
+  // Check if the item does not exist
+  // Also check if the quantity is zero or negative
+  if (!item || quantity <= 0) {
+
+    // Display an error message
+    console.log("Restock failed: Invalid item or quantity.");
+
+    // Return the original list without changing it
+    return items;
+  }
+
+  // Create a new array with the updated quantity
+  return items.map(item =>
+    item.name === name
+      ? { ...item, quantity: item.quantity + quantity }
+      : item
+  );
+}
+
+// TEST 5: Test restock()
+
+const restockedItems = restock(items, "Rice", 5);
+
+// Find Rice in the updated inventory
+const updatedRice = restockedItems.find(item => item.name === "Rice");
+
+// Check whether Rice now has 15 bags
+console.log("Test 5 - restock:", updatedRice.quantity === 15);
+
+
+function sortByPrice(items) {
+
+  // Copy the original array and arrange items by price
+  return [...items].sort((a, b) => a.price - b.price);
+
+}
+
+const sortedItems = sortByPrice(items);
+
+// Display the sorted items
+console.log("Sorted Items:", sortedItems);
+
+// TEST 6: Test sortByPrice()
+// Display the sorted inventory
+console.log("Sorted Items:", sortedItems);
+
+// Check whether the first item is the cheapest
+console.log("Test 6 - sortByPrice:", sortedItems[0].name === "Bread");
